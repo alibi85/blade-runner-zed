@@ -1,12 +1,17 @@
 # Blade Runner for Zed
 
-A neon-noir **Blade Runner** dark theme for [Zed](https://zed.dev) with real per-token optical neon bloom rendered natively through GPUI/CoreText—no CSS injections, no Electron overhead.
+A neon-noir **Blade Runner** dark theme family for [Zed](https://zed.dev), shipping with both a zero-setup standard variant and a native GPU-tinted optical bloom variant (`Blade Runner (Glow)`) rendered through CoreText/GPUI—no CSS injections, no Electron overhead.
 
-## How the Glow Works
+## Variants
 
-Zed renders text natively on the GPU and does not expose CSS `text-shadow` or custom shaders to themes. Instead, this theme pairs with **Meslo Glow** (included in `fonts/`, or reproducibly built from source in ~15 seconds):
+- **`Blade Runner`** — Works out of the box with any font (including Zed's built-in `.ZedMono`, JetBrains Mono, Menlo, Meslo, etc.) using standard typographic weights and the full filament-lifted noir palette.
+- **`Blade Runner (Glow)`** — Multi-tier optical neon bloom engineered for the included **Meslo Glow** font family on macOS, plus crisp OpenType `calt` auto-bolding for SQL keywords inside strings.
 
-- **Multi-tier `sbix` optical bloom:** CSS `font_weight` slots are mapped to distinct Gaussian bloom profiles baked into single-channel alpha `sbix` glyph strikes (`LA` PNGs across 5 Retina sizes `24–48 ppem`), so GPUI automatically tints both the razor-sharp glyph core and its surrounding halo with each token's theme color:
+## How `Blade Runner (Glow)` Works
+
+Zed renders text natively on the GPU and does not expose CSS `text-shadow` or custom shaders to themes. Instead, `Blade Runner (Glow)` pairs with **Meslo Glow** (`fonts/`, `6.25 MB` total, or reproducibly built from source in ~15 seconds):
+
+- **Multi-tier `sbix` optical bloom:** CSS `font_weight` slots are mapped to distinct moat + Gaussian bloom profiles baked into single-channel alpha `sbix` glyph strikes (`LA` PNGs across 5 Retina sizes `24–48 ppem`), so GPUI automatically tints both the razor-sharp glyph core and its surrounding halo with each token's theme color:
   - `900` — Widest bloom (functions, methods, headings)
   - `100` — Crisp strong bloom (keywords, built-in types, numbers, builtins)
   - `300` — Balanced bloom (custom types, modules, namespaces)
@@ -16,42 +21,42 @@ Zed renders text natively on the GPU and does not expose CSS `text-shadow` or cu
 - **OpenType `calt` SQL auto-bolding (`weight: 200`):** Strings render in crisp vector outlines with an OpenType `GSUB` `calt` feature that subtly bolds standalone `ALL_CAPS` words (`SELECT`, `FROM`, `WHERE`, `BOOL_OR`) using contour-interpolated `~520` glyphs while leaving CamelCase (`AccountID`, `Invoice`) and single letters untouched.
 - **Filament-lifted palette:** Glowing syntax tokens are peak-normalized with a calibrated white mix so glyph strokes read hot while their translucent halos dissolve smoothly into the `#141A28` midnight canvas.
 
-> **Platform note:** Native `sbix` alpha bloom is designed for **macOS** CoreText/GPUI. On Linux and Windows, the theme works cleanly as a high-contrast neon-noir color scheme without the `sbix` bloom layer.
+> **Platform note:** `Blade Runner` works identically on macOS, Linux, and Windows. `Blade Runner (Glow)` (`sbix` optical bloom) is designed for **macOS** CoreText/GPUI.
 
-## Installation (macOS)
+## Installation
 
-### 1. Install the Theme
+### Standard (`Blade Runner` — any OS, any font)
 
-Install **Blade Runner** from Zed Extensions (`zed: extensions`), or test locally via `zed: install dev extension` and select this repository folder.
+Install **Blade Runner** from Zed Extensions (`zed: extensions`)—or test locally via `zed: install dev extension`—and select **`Blade Runner`** as your theme.
 
-### 2. Install the `Meslo Glow` Font Family
+### Enabling Neon Glow (`Blade Runner (Glow)` — macOS)
 
-Copy the 10 lean `.ttf` files (`6.25 MB` total, Apache-2.0 derivative of [Meslo LG](https://github.com/andreberg/Meslo-Font)) into your macOS user Fonts folder:
+1. Install the 10 lean `Meslo Glow` `.ttf` files (`6.25 MB` total, Apache-2.0 derivative of [Meslo LG](https://github.com/andreberg/Meslo-Font)) into your macOS user Fonts folder:
 
-```bash
-cp fonts/MesloGlow-*.ttf ~/Library/Fonts/
-```
+   ```bash
+   cp fonts/MesloGlow-*.ttf ~/Library/Fonts/
+   ```
 
-*(Prefer building the fonts yourself instead of using pre-built binaries? See [Build Fonts From Source](#build-fonts-from-source) below.)*
+   *(Prefer building the fonts yourself instead of using pre-built binaries? See [Build Fonts From Source](#build-fonts-from-source) below.)*
 
-### 3. Configure Zed (`settings.json`)
+2. Configure Zed (`settings.json`):
 
-```json
-{
-  "theme": {
-    "mode": "dark",
-    "dark": "Blade Runner"
-  },
-  "buffer_font_family": "Meslo Glow",
-  "buffer_font_size": 12.0,
-  "buffer_line_height": {
-    "custom": 1.5
-  },
-  "use_display_p3": true
-}
-```
+   ```json
+   {
+     "theme": {
+       "mode": "dark",
+       "dark": "Blade Runner (Glow)"
+     },
+     "buffer_font_family": "Meslo Glow",
+     "buffer_font_size": 12.0,
+     "buffer_line_height": {
+       "custom": 1.5
+     },
+     "use_display_p3": true
+   }
+   ```
 
-Fully quit (`Cmd+Q`) and reopen Zed once after installing the font so macOS CoreText loads all 10 weights.
+3. Fully quit (`Cmd+Q`) and reopen Zed once after installing the font so macOS CoreText loads all 10 weights.
 
 ## Build Fonts From Source (macOS)
 
