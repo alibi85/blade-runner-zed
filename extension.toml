@@ -1,0 +1,7 @@
+id = "blade-runner"
+name = "Blade Runner"
+version = "0.1.0"
+schema_version = 1
+authors = ["Jonah Purinton <49964024+alibi85@users.noreply.github.com>"]
+description = "Neon-noir Blade Runner theme for Zed with multi-tier sbix glow typography (Meslo Glow)."
+repository = "https://github.com/alibi85/blade-runner-zed"
