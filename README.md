@@ -47,12 +47,20 @@ The glow is built directly into the **Meslo Glow** font—no plugins, patches, o
 5. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
 6. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
 
-## License
+&nbsp;
 
-- Theme and scripts: [MIT](LICENSE)
-- `Meslo Glow` fonts: [Apache-2.0](LICENSE-MESLO), derived from [Meslo LG](https://github.com/andreberg/Meslo-Font)
+<p align="center">
+  <img src="assets/footer.svg" alt="Blade Runner" />
+</p>
 
----
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=Theme&message=MIT&colorA=1B2335&colorB=72E7CC" alt="Theme License: MIT" /></a>
+  <a href="LICENSE-MESLO"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=Meslo%20Glow&message=Apache-2.0&colorA=1B2335&colorB=FF83A8" alt="Meslo Glow License: Apache-2.0" /></a>
+</p>
+
+<p align="center">
+  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a></sub>
+</p>
 
 <details>
 <summary><sub>Building Meslo Glow from source (optional, macOS)</sub></summary>
