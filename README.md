@@ -50,11 +50,8 @@ The glow is built directly into the [**Meslo Glow**](https://github.com/alibi85/
 &nbsp;
 
 <p align="center">
-  <img src="assets/footer.svg" alt="Blade Runner" />
-</p>
-
-<p align="center">
-  <a href="LICENSE"><picture><source media="(prefers-color-scheme: light)" srcset="assets/badge-mit-light.png"><img src="assets/badge-mit.png" alt="Theme License: MIT" width="106" height="44" /></picture></a>&nbsp;<a href="https://github.com/alibi85/meslo-glow/blob/main/LICENSE"><picture><source media="(prefers-color-scheme: light)" srcset="assets/badge-apache-light.png"><img src="assets/badge-apache.png" alt="Meslo Glow License: Apache-2.0" width="194" height="44" /></picture></a>
+  <img src="assets/footer.svg" alt="Blade Runner" width="600" height="68" /><br>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: light)" srcset="assets/badge-mit-light.png"><img src="assets/badge-mit.png" alt="Theme License: MIT" width="98" height="26" /></picture></a>&nbsp;<a href="https://github.com/alibi85/meslo-glow/blob/main/LICENSE"><picture><source media="(prefers-color-scheme: light)" srcset="assets/badge-apache-light.png"><img src="assets/badge-apache.png" alt="Meslo Glow License: Apache-2.0" width="182" height="26" /></picture></a>
 </p>
 
 <p align="center">
