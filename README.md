@@ -54,8 +54,8 @@ The glow is built directly into the [**Meslo Glow**](https://github.com/alibi85/
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="assets/badge-mit.png" alt="Theme License: MIT" width="130" height="34" /></a>&nbsp;
-  <a href="https://github.com/alibi85/meslo-glow/blob/main/LICENSE"><img src="assets/badge-apache.png" alt="Meslo Glow License: Apache-2.0" width="217" height="34" /></a>
+  <a href="LICENSE"><img src="assets/badge-mit.png" alt="Theme License: MIT" width="107" height="44" /></a>&nbsp;
+  <a href="https://github.com/alibi85/meslo-glow/blob/main/LICENSE"><img src="assets/badge-apache.png" alt="Meslo Glow License: Apache-2.0" width="195" height="44" /></a>
 </p>
 
 <p align="center">
