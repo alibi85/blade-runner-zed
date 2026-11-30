@@ -1,25 +1,35 @@
 # Blade Runner for Zed
 
-A neon-noir **Blade Runner** dark theme family for [Zed](https://zed.dev), shipping with both a zero-setup standard variant and a native GPU-tinted optical bloom variant (`Blade Runner (Glow)`) rendered through CoreText/GPUI—no CSS injections, no Electron overhead.
+A neon-noir dark theme family for [Zed](https://zed.dev), crafted with optical `sbix` multi-tier neon bloom typography (**Meslo Glow**), exact-SQL OpenType `calt` auto-bolding, and full Zed UI & multi-language grammar coverage.
+
+![Blade Runner (Glow) Preview](assets/preview.png)
+
+### Git Diff
+
+![Blade Runner (Glow) Diff Preview](assets/preview-diff.png)
+
+### Markdown
+
+![Blade Runner (Glow) Markdown Preview](assets/preview-markdown.png)
 
 ## Variants
 
 - **`Blade Runner`** — Works out of the box with any font (including Zed's built-in `.ZedMono`, JetBrains Mono, Menlo, Meslo, etc.) using standard typographic weights and the full filament-lifted noir palette.
-- **`Blade Runner (Glow)`** — Multi-tier optical neon bloom engineered for the included **Meslo Glow** font family on macOS, plus crisp OpenType `calt` auto-bolding for SQL keywords inside strings.
+- **`Blade Runner (Glow)`** — Multi-tier optical neon bloom engineered for the included **Meslo Glow** font family on macOS, plus exact-keyword OpenType `calt` auto-bolding for SQL inside strings.
 
 ## How `Blade Runner (Glow)` Works
 
-Zed renders text natively on the GPU and does not expose CSS `text-shadow` or custom shaders to themes. Instead, `Blade Runner (Glow)` pairs with **Meslo Glow** (`fonts/`, `6.25 MB` total, or reproducibly built from source in ~15 seconds):
+Zed renders text natively on the GPU and does not expose CSS `text-shadow` or custom shaders to themes. Instead, `Blade Runner (Glow)` pairs with **Meslo Glow** (`fonts/`, 12 faces, `7.29 MB` total, or reproducibly built from source in ~15 seconds):
 
-- **Multi-tier `sbix` optical bloom:** CSS `font_weight` slots are mapped to distinct moat + Gaussian bloom profiles baked into single-channel alpha `sbix` glyph strikes (`LA` PNGs across 5 Retina sizes `24–48 ppem`), so GPUI automatically tints both the razor-sharp glyph core and its surrounding halo with each token's theme color:
-  - `900` — Widest bloom (functions, methods, headings)
-  - `100` — Crisp strong bloom (keywords, built-in types, numbers, builtins)
-  - `300` — Balanced bloom (custom types, modules, namespaces)
-  - `500` — Subtle bloom (escapes, regex, italic specials)
-  - `600` — Tight shimmer (operators & brackets)
-  - `400` / `700` — Crisp vector text, zero glow (variables, fields, comments, prose)
-- **OpenType `calt` SQL auto-bolding (`weight: 200`):** Strings render in crisp vector outlines with an OpenType `GSUB` `calt` feature that subtly bolds standalone `ALL_CAPS` words (`SELECT`, `FROM`, `WHERE`, `BOOL_OR`) using contour-interpolated `~520` glyphs while leaving CamelCase (`AccountID`, `Invoice`) and single letters untouched.
-- **Filament-lifted palette:** Glowing syntax tokens are peak-normalized with a calibrated white mix so glyph strokes read hot while their translucent halos dissolve smoothly into the `#141A28` midnight canvas.
+- **Multi-tier `sbix` optical bloom (7 glow faces):** CSS `font_weight` + `font_style` slots map to distinct moat + Gaussian bloom profiles baked into single-channel alpha `sbix` glyph strikes (`LA` PNGs across 5 Retina sizes `24–48 ppem`), so GPUI automatically tints both the razor-sharp glyph core and its surrounding halo with each token's theme color:
+  - `900` (`Black`) — Widest bloom (functions, methods, headings, CSS IDs)
+  - `100` (`UltraLight`) — Crisp strong bloom (keywords, built-in types, numbers, builtins)
+  - `300` (`Light`) — Balanced bloom (custom types, modules, namespaces, CSS classes)
+  - `500` / `500i` (`Medium` / `MediumItalic`) — Subtle bloom (escapes, regex, inline code, attributes, special variables)
+  - `600` / `600i` (`SemiBold` / `SemiBoldItalic`) — Tight shimmer (operators, brackets, italic emphasis)
+- **Zero-glow vector core (4 faces — safe for all other themes):** `400` (`Regular`), `400i` (`Italic`), `700` (`Bold`), and `700i` (`BoldItalic`) remain 100% crisp zero-glow vector outlines (with Apple AAT `morx`/`feat` proportional `fi`/`fl` ligatures stripped for strict monospace alignment), so switching to any other installed Zed theme keeps clean, glow-free typography.
+- **Exact-SQL OpenType `GSUB calt` (`weight: 200`, `ExtraLight`):** Strings render in crisp vector outlines with a curated 188-keyword SQL dictionary (`SELECT`, `FROM`, `WHERE`, `JOIN`, `BOOL_OR`, `COALESCE`, `ORDER BY`, `RETURNING`, etc.) using contour-interpolated `~520` glyphs while leaving acronyms (`API`, `JSON`, `HTTP`, `UTC`, `ID`, `UUID`), CamelCase (`AccountID`), and string literals (`'PENDING'`) untouched.
+- **Extended Unicode & full Zed UI parity:** All 7 `sbix` faces retain Meslo LG vector outlines for Latin-1 plus General Punctuation (`—`, `–`, `…`, `•`), Arrows (`→`, `←`, `⇒`), Math Operators (`≠`, `≤`, `≥`), and Box Drawing; the theme covers all 187 Zed UI tokens (minimap, panels, Git diff hunks, Vim/Helix badges, debugger, 8-player collaboration, monotonic terminal ANSI) and 84 syntax captures audited across 18 built-in Zed languages, including subtle translucent `background_color` accents on Markdown inline code, regexes, and diffs.
 
 > **Platform note:** `Blade Runner` works identically on macOS, Linux, and Windows. `Blade Runner (Glow)` (`sbix` optical bloom) is designed for **macOS** CoreText/GPUI.
 
@@ -31,13 +41,13 @@ Install **Blade Runner** from Zed Extensions (`zed: extensions`)—or test local
 
 ### Enabling Neon Glow (`Blade Runner (Glow)` — macOS)
 
-1. Install the 10 lean `Meslo Glow` `.ttf` files (`6.25 MB` total, Apache-2.0 derivative of [Meslo LG](https://github.com/andreberg/Meslo-Font)) into your macOS user Fonts folder:
+1. Install the 12 lean `Meslo Glow` `.ttf` files (`7.29 MB` total, Apache-2.0 derivative of [Meslo LG](https://github.com/andreberg/Meslo-Font)) into your macOS user Fonts folder:
 
    ```bash
    cp fonts/MesloGlow-*.ttf ~/Library/Fonts/
    ```
 
-   *(Prefer building the fonts yourself instead of using pre-built binaries? See [Build Fonts From Source](#build-fonts-from-source) below.)*
+   *(Prefer building the fonts yourself instead of using pre-built binaries? See [Build Fonts From Source](#build-fonts-from-source-macos) below.)*
 
 2. Configure Zed (`settings.json`):
 
@@ -56,7 +66,7 @@ Install **Blade Runner** from Zed Extensions (`zed: extensions`)—or test local
    }
    ```
 
-3. Fully quit (`Cmd+Q`) and reopen Zed once after installing the font so macOS CoreText loads all 10 weights.
+3. Fully quit (`Cmd+Q`) and reopen Zed once after installing the font so macOS CoreText loads all 12 faces.
 
 ## Build Fonts From Source (macOS)
 

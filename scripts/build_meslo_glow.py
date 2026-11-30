@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """
-Build the lean 10-face Meslo Glow font family for Zed (macOS CoreText + GPUI).
+Reproducible builder for the 12-face Meslo Glow font family (Apache-2.0, derived from Meslo LG v1.2.1).
 
-- Vector base faces (full Unicode): Regular (400), Italic (400i), Bold (700)
-- String face (full Unicode + OpenType GSUB calt ALL-CAPS auto-bolding at ~520):
+Produces:
+- Vector faces (full Unicode, zero glow — protects all other installed Zed themes):
+    Regular    (CSS 400)
+    Italic     (CSS 400i)
+    Bold       (CSS 700)
+    BoldItalic (CSS 700i)
+- String face (full Unicode + exact-SQL OpenType GSUB calt auto-bolding at ~520):
     ExtraLight (CSS 200, usWeightClass=150)
-- Multi-tier sbix neon glow faces (Latin-1 subsetted + 5-strike LA PNGs):
-    UltraLight (CSS 100, usWeightClass=50)  - strong crisp bloom (keywords, builtins, numbers)
-    Light      (CSS 300, usWeightClass=300) - balanced bloom (custom types & modules)
-    Medium     (CSS 500, usWeightClass=500) - subtle bloom (escapes, regex)
-    MediumItalic (CSS 500i)                 - subtle italic bloom (special variables)
-    SemiBold   (CSS 600, usWeightClass=600) - tight shimmer (operators & brackets)
-    Black      (CSS 900, usWeightClass=900) - widest prominent bloom (functions & methods)
+- Multi-tier sbix neon glow faces (Latin-1 + common punctuation/arrows/math/box vector outlines + 5-strike LA PNGs):
+    UltraLight     (CSS 100, usWeightClass=50)  - strong crisp bloom (keywords, builtins, numbers)
+    Light          (CSS 300, usWeightClass=300) - balanced bloom (custom types & modules)
+    Medium         (CSS 500, usWeightClass=500) - subtle bloom (escapes, regex, inline code)
+    MediumItalic   (CSS 500i)                   - subtle italic bloom (attributes, special variables)
+    SemiBold       (CSS 600, usWeightClass=600) - tight shimmer (operators & brackets)
+    SemiBoldItalic (CSS 600i)                   - tight italic shimmer (emphasis)
+    Black          (CSS 900, usWeightClass=900) - widest prominent bloom (functions, methods, headings)
 
 Run with:
     uv run --with numpy --with scipy --with pillow --with fonttools \\
@@ -41,9 +47,55 @@ from fontTools.ttLib.tables.sbixGlyph import Glyph as SbixGlyph
 from fontTools.ttLib.tables.sbixStrike import Strike
 
 FAMILY = "Meslo Glow"
-VERSION = "1.000"
+VERSION = "1.100"
 STRIKES = [24, 28, 32, 36, 48]
 SQL_BOLD_T = 0.40
+
+# Curated exact SQL keywords & functions for GSUB calt on ExtraLight (strings).
+# Excludes common non-SQL programming acronyms (ID, API, JSON, HTTP, UTC, URL, USD, UUID, OK, EOF, etc.)
+# so regular log/error/format strings stay untouched while embedded SQL reads cleanly.
+SQL_KEYWORDS = sorted(set([
+    # Core DML & query clauses
+    "SELECT", "FROM", "WHERE", "JOIN", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS",
+    "NATURAL", "ON", "USING", "AND", "OR", "NOT", "IN", "IS", "NULL", "TRUE", "FALSE",
+    "AS", "BY", "ORDER", "GROUP", "HAVING", "LIMIT", "OFFSET", "FETCH", "FIRST", "NEXT",
+    "ROWS", "ONLY", "ASC", "DESC", "NULLS", "LAST", "DISTINCT", "ALL", "UNION", "INTERSECT",
+    "EXCEPT", "WITH", "RECURSIVE", "LATERAL", "VALUES", "INSERT", "INTO", "UPDATE", "SET",
+    "DELETE", "RETURNING", "CONFLICT", "DO", "NOTHING", "EXCLUDED", "MERGE", "MATCHED",
+    # Expressions, predicates & window clauses
+    "CASE", "WHEN", "THEN", "ELSE", "END", "EXISTS", "BETWEEN", "LIKE", "ILIKE", "SIMILAR",
+    "ANY", "SOME", "CAST", "FILTER", "OVER", "PARTITION", "WINDOW", "RANGE", "UNBOUNDED",
+    "PRECEDING", "FOLLOWING", "CURRENT", "ROW", "QUALIFY",
+    # Common SQL functions & aggregates
+    "COUNT", "SUM", "AVG", "MIN", "MAX", "COALESCE", "NULLIF", "GREATEST", "LEAST",
+    "BOOL_OR", "BOOL_AND", "ARRAY_AGG", "STRING_AGG", "JSON_AGG", "JSONB_AGG", "UNNEST",
+    "ROW_NUMBER", "RANK", "DENSE_RANK", "LAG", "LEAD", "NOW", "EXTRACT", "DATE_TRUNC",
+    "LOWER", "UPPER", "TRIM", "LENGTH", "CONCAT", "SUBSTRING", "REPLACE", "ROUND", "ABS",
+    "FLOOR", "CEIL", "GENERATE_SERIES", "CURRENT_TIMESTAMP", "CURRENT_DATE",
+    # DDL & constraints
+    "CREATE", "ALTER", "DROP", "TRUNCATE", "TABLE", "VIEW", "MATERIALIZED", "INDEX",
+    "SCHEMA", "SEQUENCE", "TYPE", "ENUM", "TRIGGER", "FUNCTION", "PROCEDURE", "RETURNS",
+    "CONSTRAINT", "PRIMARY", "FOREIGN", "KEY", "REFERENCES", "UNIQUE", "CHECK", "DEFAULT",
+    "GENERATED", "ALWAYS", "IDENTITY", "STORED", "CASCADE", "RESTRICT", "ACTION", "NO",
+    "ADD", "COLUMN", "RENAME", "TO", "IF", "TEMP", "TEMPORARY",
+    # Transactions, locking & diagnostics
+    "BEGIN", "COMMIT", "ROLLBACK", "SAVEPOINT", "RELEASE", "TRANSACTION", "ISOLATION",
+    "LEVEL", "FOR", "SHARE", "NOWAIT", "SKIP", "LOCKED", "LOCAL", "EXPLAIN", "ANALYZE",
+    # Common SQL types & temporal keywords
+    "INTERVAL", "TIMESTAMP", "ZONE", "BOOLEAN", "INTEGER", "BIGINT", "SMALLINT",
+    "NUMERIC", "DECIMAL", "VARCHAR", "JSONB", "BYTEA", "TIMESTAMPTZ",
+]))
+
+# Unicode ranges retained as crisp Meslo LG vector outlines on sbix faces so
+# glowing headings/operators containing em-dashes, arrows, math, or box drawing
+# never fall back to another system font with mismatched metrics.
+SBIX_VECTOR_UNICODES = (
+    list(range(0x0020, 0x0100))  # Basic Latin + Latin-1 Supplement
+    + list(range(0x2010, 0x203B))  # General Punctuation (—, –, …, •, ‘, ’, “, ”)
+    + list(range(0x2190, 0x2200))  # Arrows (←, ↑, →, ↓, ↔, ⇒)
+    + list(range(0x2200, 0x2300))  # Mathematical Operators (≠, ≤, ≥, ≈, ∞, ±, ×, ÷)
+    + list(range(0x2500, 0x2600))  # Box Drawing, Block Elements, Geometric Shapes
+)
 
 
 def set_names(font: TTFont, family: str, subfamily: str, ps_name: str, weight: int, is_italic: bool = False):
@@ -190,7 +242,7 @@ def load_raster_blob(bin_path: pathlib.Path, src_font: TTFont):
     return strikes_by_name, sorted(all_names)
 
 
-def subset_latin(font: TTFont, keep_gnames: list[str]):
+def subset_sbix_vector(font: TTFont, keep_gnames: list[str]):
     opts = Options()
     opts.notdef_outline = True
     opts.name_IDs = ["*"]
@@ -199,7 +251,7 @@ def subset_latin(font: TTFont, keep_gnames: list[str]):
     opts.layout_features = ["*"]
     opts.hinting = False
     sub = Subsetter(options=opts)
-    sub.populate(unicodes=list(range(0x0020, 0x0100)), glyphs=keep_gnames)
+    sub.populate(unicodes=SBIX_VECTOR_UNICODES, glyphs=keep_gnames)
     sub.subset(font)
 
 
@@ -208,7 +260,7 @@ def build_sbix_weight(src_ttf: pathlib.Path, strikes_by_name: dict, target_gname
                       moat_r: float, moat_k: float, outer_r: float, outer_gain: float,
                       pad_u: int, is_italic: bool = False):
     font = TTFont(src_ttf)
-    subset_latin(font, target_gnames)
+    subset_sbix_vector(font, target_gnames)
     set_names(font, FAMILY, subfamily, ps_name, weight, is_italic=is_italic)
 
     upm = font["head"].unitsPerEm
@@ -360,13 +412,16 @@ def interpolate_glyph(fr, fb, ch, t):
 def build_vector_weight(src_ttf: pathlib.Path, out_ttf: pathlib.Path,
                         subfamily: str, ps_name: str, weight: int, is_italic: bool = False):
     font = TTFont(src_ttf)
+    for tbl in ("morx", "feat"):
+        if tbl in font:
+            del font[tbl]
     set_names(font, FAMILY, subfamily, ps_name, weight, is_italic=is_italic)
     font.save(out_ttf)
     print(f"Saved vector {out_ttf.name:28s} (usWeight={weight:3d}, {out_ttf.stat().st_size / 1024:6.1f} KB)")
 
 
-def build_caps_bold_string_weight(src_reg: pathlib.Path, src_bold: pathlib.Path, out_ttf: pathlib.Path,
-                                  subfamily: str, ps_name: str, weight: int):
+def build_sql_keyword_string_weight(src_reg: pathlib.Path, src_bold: pathlib.Path, out_ttf: pathlib.Path,
+                                    subfamily: str, ps_name: str, weight: int):
     font = TTFont(src_reg)
     f_bld = TTFont(src_bold)
     for tbl in ("morx", "feat", "hdmx"):
@@ -379,6 +434,7 @@ def build_caps_bold_string_weight(src_reg: pathlib.Path, src_bold: pathlib.Path,
     hmtx_b = f_bld["hmtx"]
     uppers = list(string.ascii_uppercase)
     lowers = list(string.ascii_lowercase)
+    digits = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
     for ch in uppers + ["underscore"]:
         g_i = interpolate_glyph(font, f_bld, ch, SQL_BOLD_T)
@@ -388,50 +444,35 @@ def build_caps_bold_string_weight(src_reg: pathlib.Path, src_bold: pathlib.Path,
         adv_r, lsb_r = hmtx_r[ch]
         _, lsb_b = hmtx_b[ch]
         hmtx_r[b_name] = (adv_r, round(lsb_r + (lsb_b - lsb_r) * SQL_BOLD_T))
-        if ch != "underscore":
-            m_name = f"{ch}.m"
-            glyph_order.append(m_name)
-            glyf_r[m_name] = copy.deepcopy(glyf_r[ch])
-            hmtx_r[m_name] = hmtx_r[ch]
 
     font.setGlyphOrder(glyph_order)
-    fea = f"""
-languagesystem DFLT dflt;
-languagesystem latn dflt;
 
-@U = [{' '.join(uppers)}];
-@B = [{' '.join(ch + '.bold' for ch in uppers)}];
-@M = [{' '.join(ch + '.m' for ch in uppers)}];
-@L = [{' '.join(lowers)}];
+    word_chars = uppers + lowers + digits + ["underscore"] + [f"{ch}.bold" for ch in uppers + ["underscore"]]
+    lines = [
+        "languagesystem DFLT dflt;",
+        "languagesystem latn dflt;",
+        f"@WORD = [{' '.join(word_chars)}];",
+        "lookup to_bold {",
+    ]
+    for ch in uppers + ["underscore"]:
+        lines.append(f"    sub {ch} by {ch}.bold;")
+    lines.append("} to_bold;")
+    lines.append("lookup sql_keywords {")
+    for kw in sorted(SQL_KEYWORDS, key=lambda s: (-len(s), s)):
+        gseq = ["underscore" if c == "_" else c for c in kw]
+        marked = " ".join(f"{g}'" for g in gseq)
+        lookups = " ".join(f"{g}' lookup to_bold" for g in gseq)
+        lines.append(f"    ignore sub @WORD {marked};")
+        lines.append(f"    ignore sub {marked} @WORD;")
+        lines.append(f"    sub {lookups};")
+    lines.append("} sql_keywords;")
+    lines.append("feature calt { lookup sql_keywords; } calt;")
 
-lookup poison_left {{
-    sub [@L @M] @U' by @M;
-}} poison_left;
-
-lookup poison_right {{
-    rsub @U' [@L @M] by @M;
-}} poison_right;
-
-lookup promote_bold {{
-    sub @B @U' by @B;
-    sub @U' @U by @B;
-}} promote_bold;
-
-lookup bold_underscore {{
-    sub @B underscore' @B by underscore.bold;
-}} bold_underscore;
-
-feature calt {{
-    lookup poison_left;
-    lookup poison_right;
-    lookup promote_bold;
-    lookup bold_underscore;
-}} calt;
-"""
-    addOpenTypeFeaturesFromString(font, fea)
+    addOpenTypeFeaturesFromString(font, "\n".join(lines))
     set_names(font, FAMILY, subfamily, ps_name, weight, is_italic=False)
     font.save(out_ttf)
-    print(f"Saved calt   {out_ttf.name:28s} (usWeight={weight:3d}, {out_ttf.stat().st_size / 1024:6.1f} KB)")
+    gsub_kb = len(font.getTableData("GSUB")) / 1024
+    print(f"Saved calt   {out_ttf.name:28s} (usWeight={weight:3d}, {out_ttf.stat().st_size / 1024:6.1f} KB, {len(SQL_KEYWORDS)} SQL kws / GSUB {gsub_kb:.1f} KB)")
 
 
 def main():
@@ -446,6 +487,7 @@ def main():
     src_reg = src_dir / "MesloLGS-Regular.ttf"
     src_it = src_dir / "MesloLGS-Italic.ttf"
     src_bld = src_dir / "MesloLGS-Bold.ttf"
+    src_bi = src_dir / "MesloLGS-BoldItalic.ttf"
     swift_src = pathlib.Path(__file__).resolve().parent / "rasterize_gids.swift"
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -462,11 +504,12 @@ def main():
         strikes_reg, gnames_reg = load_raster_blob(blob_reg, TTFont(src_reg))
         strikes_it, gnames_it = load_raster_blob(blob_it, TTFont(src_it))
 
-        build_vector_weight(src_reg, out_dir / "MesloGlow-Regular.ttf", "Regular", "MesloGlow-Regular", 400, False)
-        build_vector_weight(src_it,  out_dir / "MesloGlow-Italic.ttf",  "Italic",  "MesloGlow-Italic",  400, True)
-        build_vector_weight(src_bld, out_dir / "MesloGlow-Bold.ttf",    "Bold",    "MesloGlow-Bold",    700, False)
+        build_vector_weight(src_reg, out_dir / "MesloGlow-Regular.ttf",    "Regular",     "MesloGlow-Regular",    400, False)
+        build_vector_weight(src_it,  out_dir / "MesloGlow-Italic.ttf",     "Italic",      "MesloGlow-Italic",     400, True)
+        build_vector_weight(src_bld, out_dir / "MesloGlow-Bold.ttf",       "Bold",        "MesloGlow-Bold",       700, False)
+        build_vector_weight(src_bi,  out_dir / "MesloGlow-BoldItalic.ttf", "Bold Italic", "MesloGlow-BoldItalic", 700, True)
 
-        build_caps_bold_string_weight(
+        build_sql_keyword_string_weight(
             src_reg, src_bld, out_dir / "MesloGlow-ExtraLight.ttf",
             "ExtraLight", "MesloGlow-ExtraLight", 150,
         )
@@ -497,13 +540,18 @@ def main():
             moat_r=0.060, moat_k=1.80, outer_r=0.240, outer_gain=0.360, pad_u=1650, is_italic=False,
         )
         build_sbix_weight(
+            src_it, strikes_it, gnames_it, out_dir / "MesloGlow-SemiBoldItalic.ttf",
+            "SemiBold Italic", "MesloGlow-SemiBoldItalic", 600,
+            moat_r=0.060, moat_k=1.80, outer_r=0.240, outer_gain=0.360, pad_u=1650, is_italic=True,
+        )
+        build_sbix_weight(
             src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Black.ttf",
             "Black", "MesloGlow-Black", 900,
             moat_r=0.070, moat_k=1.95, outer_r=0.500, outer_gain=1.650, pad_u=3600, is_italic=False,
         )
 
     total = sum(p.stat().st_size for p in out_dir.glob("MesloGlow-*.ttf"))
-    print(f"\nTotal across 10 faces: {total / (1024 * 1024):.2f} MB")
+    print(f"\nTotal across 12 faces: {total / (1024 * 1024):.2f} MB")
 
 
 if __name__ == "__main__":
