@@ -41,11 +41,11 @@ A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typog
 
 ## How do I enable the glow seen in the screenshot? (macOS)
 
-The glow is built directly into the **Meslo Glow** font—no plugins, patches, or shaders required.
+The glow is built directly into the [**Meslo Glow**](https://github.com/alibi85/meslo-glow) font—no plugins, patches, or shaders required.
 
-4. Download [**Meslo Glow**](https://github.com/alibi85/blade-runner-zed/releases/latest/download/MesloGlow.zip) and install all 12 `.ttf` files (via Font Book or `~/Library/Fonts/`)
-5. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
-6. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
+1. Download [**Meslo Glow**](https://github.com/alibi85/meslo-glow/releases/latest/download/MesloGlow.zip) and install all 12 `.ttf` files (via Font Book or `~/Library/Fonts/`)
+2. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
+3. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
 
 &nbsp;
 
@@ -55,25 +55,9 @@ The glow is built directly into the **Meslo Glow** font—no plugins, patches, o
 
 <p align="center">
   <a href="LICENSE"><img src="assets/badge-mit.png" alt="Theme License: MIT" width="130" height="34" /></a>&nbsp;
-  <a href="LICENSE-MESLO"><img src="assets/badge-apache.png" alt="Meslo Glow License: Apache-2.0" width="217" height="34" /></a>
+  <a href="https://github.com/alibi85/meslo-glow/blob/main/LICENSE"><img src="assets/badge-apache.png" alt="Meslo Glow License: Apache-2.0" width="217" height="34" /></a>
 </p>
 
 <p align="center">
-  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a></sub>
+  <sub><a href="https://github.com/alibi85/meslo-glow">Meslo Glow</a> is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a></sub>
 </p>
-
-<details>
-<summary><sub>Building Meslo Glow from source (optional, macOS)</sub></summary>
-
-Requires Xcode Command Line Tools (`swiftc`) and [`uv`](https://docs.astral.sh/uv/):
-
-```bash
-curl -fsSL -o /tmp/MesloLG.zip \
-  "https://github.com/andreberg/Meslo-Font/raw/master/dist/v1.2.1/Meslo%20LG%20v1.2.1.zip"
-unzip -q -o /tmp/MesloLG.zip -d /tmp/meslo
-
-uv run --with numpy --with scipy --with pillow --with fonttools \
-  python3 scripts/build_meslo_glow.py "/tmp/meslo/Meslo LG v1.2.1" fonts/
-```
-
-</details>
