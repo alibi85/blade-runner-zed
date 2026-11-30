@@ -1,10 +1,10 @@
 # Blade Runner for Zed
 
-A neon-noir dark theme for [Zed](https://zed.dev), with a standard variant and an optional macOS glow variant.
+A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typography on macOS.
 
 ## Syntax Palette
 
-| Scope | Blade Runner | Blade Runner (Glow) | HEX |
+| Scope | Any Font | Meslo Glow | HEX |
 | --- | :---: | :---: | --- |
 | Background | <img src="assets/palette/background.png" alt="Background #141A28" width="156" height="34"> | <img src="assets/palette/background.png" alt="Background #141A28" width="156" height="34"> | `#141A28` |
 | Function / Method | <img src="assets/palette/function.png" alt="render() standard" width="156" height="34"> | <img src="assets/palette/function-glow.png" alt="render() glow" width="156" height="34"> | `#72E7CC` |
@@ -23,7 +23,7 @@ A neon-noir dark theme for [Zed](https://zed.dev), with a standard variant and a
 
 ## Preview
 
-![Blade Runner (Glow)](assets/preview.png)
+![Blade Runner](assets/preview.png)
 
 ### Git Diff
 
@@ -39,27 +39,10 @@ A neon-noir dark theme for [Zed](https://zed.dev), with a standard variant and a
 2. Open Extensions (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>)
 3. Search for **Blade Runner** and click **Install**
 
-## How do I enable the glow seen in the screenshot? (macOS)
+### How do I enable the glow seen in the screenshot? (macOS)
 
-1. Install the **Meslo Glow** fonts from [`fonts/`](fonts/) into `~/Library/Fonts/`
-2. Update your Zed `settings.json`:
-
-   ```json
-   {
-     "theme": {
-       "mode": "dark",
-       "dark": "Blade Runner (Glow)"
-     },
-     "buffer_font_family": "Meslo Glow",
-     "buffer_font_size": 12.0,
-     "buffer_line_height": {
-       "custom": 1.5
-     },
-     "use_display_p3": true
-   }
-   ```
-
-3. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
+4. Install the **Meslo Glow** fonts from [`fonts/`](fonts/) into `~/Library/Fonts/` and restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
+5. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
 
 <details>
 <summary>Build Meslo Glow from source (macOS)</summary>

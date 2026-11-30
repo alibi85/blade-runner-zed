@@ -9,15 +9,15 @@ Produces:
     Bold       (CSS 700)
     BoldItalic (CSS 700i)
 - String face (full Unicode + exact-SQL OpenType GSUB calt auto-bolding at ~520):
-    ExtraLight (CSS 200, usWeightClass=150)
-- Multi-tier sbix neon glow faces (Latin-1 + common punctuation/arrows/math/box vector outlines + 5-strike LA PNGs):
-    UltraLight     (CSS 100, usWeightClass=50)  - strong crisp bloom (keywords, builtins, numbers)
-    Light          (CSS 300, usWeightClass=300) - balanced bloom (custom types & modules)
-    Medium         (CSS 500, usWeightClass=500) - subtle bloom (escapes, regex, inline code)
-    MediumItalic   (CSS 500i)                   - subtle italic bloom (attributes, special variables)
-    SemiBold       (CSS 600, usWeightClass=600) - tight shimmer (operators & brackets)
-    SemiBoldItalic (CSS 600i)                   - tight italic shimmer (emphasis)
-    Black          (CSS 900, usWeightClass=900) - widest prominent bloom (functions, methods, headings)
+    SQL            (CSS 455, usWeightClass=455)
+- Multi-tier sbix neon glow faces (hidden 455..490 weight slots so non-glow fonts fall back to Regular 400 on macOS and Medium 500 / Regular 400 on Windows/Linux, and no other theme triggers glow):
+    Shimmer        (CSS 460, usWeightClass=460) - tight shimmer (operators & brackets)
+    ShimmerItalic  (CSS 460i)                   - tight italic shimmer (emphasis)
+    Subtle         (CSS 465, usWeightClass=465) - subtle bloom (escapes, regex, inline code)
+    SubtleItalic   (CSS 465i)                   - subtle italic bloom (attributes, special variables)
+    Balanced       (CSS 470, usWeightClass=470) - balanced bloom (custom types & modules)
+    Strong         (CSS 475, usWeightClass=475) - strong crisp bloom (keywords, builtins, numbers)
+    Widest         (CSS 490, usWeightClass=490) - widest prominent bloom (functions, methods, headings)
 
 Run with:
     uv run --with numpy --with scipy --with pillow --with fonttools \\
@@ -47,11 +47,11 @@ from fontTools.ttLib.tables.sbixGlyph import Glyph as SbixGlyph
 from fontTools.ttLib.tables.sbixStrike import Strike
 
 FAMILY = "Meslo Glow"
-VERSION = "1.100"
+VERSION = "1.200"
 STRIKES = [24, 28, 32, 36, 48]
 SQL_BOLD_T = 0.40
 
-# Curated exact SQL keywords & functions for GSUB calt on ExtraLight (strings).
+# Curated exact SQL keywords & functions for GSUB calt on SQL (strings).
 # Excludes common non-SQL programming acronyms (ID, API, JSON, HTTP, UTC, URL, USD, UUID, OK, EOF, etc.)
 # so regular log/error/format strings stay untouched while embedded SQL reads cleanly.
 SQL_KEYWORDS = sorted(set([
@@ -510,43 +510,43 @@ def main():
         build_vector_weight(src_bi,  out_dir / "MesloGlow-BoldItalic.ttf", "Bold Italic", "MesloGlow-BoldItalic", 700, True)
 
         build_sql_keyword_string_weight(
-            src_reg, src_bld, out_dir / "MesloGlow-ExtraLight.ttf",
-            "ExtraLight", "MesloGlow-ExtraLight", 150,
+            src_reg, src_bld, out_dir / "MesloGlow-SQL.ttf",
+            "SQL", "MesloGlow-SQL", 455,
         )
 
         build_sbix_weight(
-            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-UltraLight.ttf",
-            "UltraLight", "MesloGlow-UltraLight", 50,
-            moat_r=0.085, moat_k=2.50, outer_r=0.460, outer_gain=1.150, pad_u=3000, is_italic=False,
-        )
-        build_sbix_weight(
-            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Light.ttf",
-            "Light", "MesloGlow-Light", 300,
-            moat_r=0.080, moat_k=2.95, outer_r=0.420, outer_gain=0.950, pad_u=2800, is_italic=False,
-        )
-        build_sbix_weight(
-            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Medium.ttf",
-            "Medium", "MesloGlow-Medium", 500,
-            moat_r=0.075, moat_k=2.80, outer_r=0.380, outer_gain=0.760, pad_u=2600, is_italic=False,
-        )
-        build_sbix_weight(
-            src_it, strikes_it, gnames_it, out_dir / "MesloGlow-MediumItalic.ttf",
-            "Medium Italic", "MesloGlow-MediumItalic", 500,
-            moat_r=0.075, moat_k=2.80, outer_r=0.380, outer_gain=0.760, pad_u=2600, is_italic=True,
-        )
-        build_sbix_weight(
-            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-SemiBold.ttf",
-            "SemiBold", "MesloGlow-SemiBold", 600,
+            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Shimmer.ttf",
+            "Shimmer", "MesloGlow-Shimmer", 460,
             moat_r=0.060, moat_k=1.80, outer_r=0.240, outer_gain=0.360, pad_u=1650, is_italic=False,
         )
         build_sbix_weight(
-            src_it, strikes_it, gnames_it, out_dir / "MesloGlow-SemiBoldItalic.ttf",
-            "SemiBold Italic", "MesloGlow-SemiBoldItalic", 600,
+            src_it, strikes_it, gnames_it, out_dir / "MesloGlow-ShimmerItalic.ttf",
+            "Shimmer Italic", "MesloGlow-ShimmerItalic", 460,
             moat_r=0.060, moat_k=1.80, outer_r=0.240, outer_gain=0.360, pad_u=1650, is_italic=True,
         )
         build_sbix_weight(
-            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Black.ttf",
-            "Black", "MesloGlow-Black", 900,
+            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Subtle.ttf",
+            "Subtle", "MesloGlow-Subtle", 465,
+            moat_r=0.075, moat_k=2.80, outer_r=0.380, outer_gain=0.760, pad_u=2600, is_italic=False,
+        )
+        build_sbix_weight(
+            src_it, strikes_it, gnames_it, out_dir / "MesloGlow-SubtleItalic.ttf",
+            "Subtle Italic", "MesloGlow-SubtleItalic", 465,
+            moat_r=0.075, moat_k=2.80, outer_r=0.380, outer_gain=0.760, pad_u=2600, is_italic=True,
+        )
+        build_sbix_weight(
+            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Balanced.ttf",
+            "Balanced", "MesloGlow-Balanced", 470,
+            moat_r=0.080, moat_k=2.95, outer_r=0.420, outer_gain=0.950, pad_u=2800, is_italic=False,
+        )
+        build_sbix_weight(
+            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Strong.ttf",
+            "Strong", "MesloGlow-Strong", 475,
+            moat_r=0.085, moat_k=2.50, outer_r=0.460, outer_gain=1.150, pad_u=3000, is_italic=False,
+        )
+        build_sbix_weight(
+            src_reg, strikes_reg, gnames_reg, out_dir / "MesloGlow-Widest.ttf",
+            "Widest", "MesloGlow-Widest", 490,
             moat_r=0.070, moat_k=1.95, outer_r=0.500, outer_gain=1.650, pad_u=3600, is_italic=False,
         )
 
