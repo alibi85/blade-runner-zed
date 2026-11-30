@@ -35,13 +35,13 @@ A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typog
 
 ## Installation
 
-1. Install and launch [Zed](https://zed.dev)
+1. Install and launch [Zed](https://zed.dev/download)
 2. Open Extensions (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>)
 3. Search for **Blade Runner** and click **Install**
 
-### How do I enable the glow seen in the screenshot? (macOS)
+## How do I enable the glow seen in the screenshot? (macOS)
 
-4. Install the **Meslo Glow** fonts from [`fonts/`](fonts/) into `~/Library/Fonts/` and restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
+4. Download [**MesloGlow.zip**](https://github.com/alibi85/blade-runner-zed/releases/latest/download/MesloGlow.zip), install all 12 `.ttf` fonts (via Font Book or `~/Library/Fonts/`), and restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
 5. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
 
 <details>
