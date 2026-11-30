@@ -41,9 +41,9 @@ A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typog
 
 ## How do I enable the glow seen in the screenshot? (macOS)
 
-The glow is built directly into the [**Meslo Glow**](https://github.com/alibi85/meslo-glow) font—no plugins, patches, or shaders required.
+The glow is built directly into the **Meslo Glow** font—no plugins, patches, or shaders required.
 
-1. Download [**Meslo Glow**](https://github.com/alibi85/meslo-glow/releases/latest/download/MesloGlow.zip) and install all 12 `.ttf` files (via Font Book or `~/Library/Fonts/`)
+1. Download [**Meslo Glow**](https://github.com/alibi85/meslo-glow/releases/latest/download/MesloGlow.zip) and install all twelve `.ttf` files (via Font Book or `~/Library/Fonts/`)
 2. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
 3. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
 
@@ -55,5 +55,5 @@ The glow is built directly into the [**Meslo Glow**](https://github.com/alibi85/
 </p>
 
 <p align="center">
-  <sub><a href="https://github.com/alibi85/meslo-glow">Meslo Glow</a> is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a></sub>
+  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a></sub>
 </p>
