@@ -2,6 +2,29 @@
 
 A neon-noir dark theme family for [Zed](https://zed.dev), crafted with optical `sbix` multi-tier neon bloom typography (**Meslo Glow**), exact-SQL OpenType `calt` auto-bolding, and full Zed UI & multi-language grammar coverage.
 
+## Syntax Palette
+
+Both variants share the same `#141A28` canvas and hex palette; `Blade Runner (Glow)` adds per-tier optical `sbix` bloom and SQL `calt` auto-bolding on top.
+
+| Scope | Blade Runner | Blade Runner (Glow) | HEX | Glow Tier |
+| --- | :---: | :---: | --- | --- |
+| Background | <img src="assets/palette/background.png" alt="Background #141A28" width="156" height="34"> | <img src="assets/palette/background.png" alt="Background #141A28" width="156" height="34"> | `#141A28` | Canvas |
+| Function / Method | <img src="assets/palette/function.png" alt="render() standard" width="156" height="34"> | <img src="assets/palette/function-glow.png" alt="render() glow" width="156" height="34"> | `#72E7CC` | `900` · Widest |
+| Keyword | <img src="assets/palette/keyword.png" alt="return standard" width="156" height="34"> | <img src="assets/palette/keyword-glow.png" alt="return glow" width="156" height="34"> | `#FF83A8` | `100` · Strong |
+| Built-in Type | <img src="assets/palette/builtin.png" alt="string standard" width="156" height="34"> | <img src="assets/palette/builtin-glow.png" alt="string glow" width="156" height="34"> | `#FF876D` | `100` · Strong |
+| Number | <img src="assets/palette/number.png" alt="2049 standard" width="156" height="34"> | <img src="assets/palette/number-glow.png" alt="2049 glow" width="156" height="34"> | `#FF5266` | `100` · Strong |
+| Type / Interface | <img src="assets/palette/type.png" alt="Replicant standard" width="156" height="34"> | <img src="assets/palette/type-glow.png" alt="Replicant glow" width="156" height="34"> | `#FFD088` | `300` · Balanced |
+| String (SQL `calt`) | <img src="assets/palette/string.png" alt="SELECT id standard" width="156" height="34"> | <img src="assets/palette/string-glow.png" alt="SELECT id SQL calt" width="156" height="34"> | `#FCEEA8` | `200` · SQL `calt` |
+| Attribute / Escape | <img src="assets/palette/attribute.png" alt="@inline standard" width="156" height="34"> | <img src="assets/palette/attribute-glow.png" alt="@inline glow" width="156" height="34"> | `#FEF998` | `500` · Subtle |
+| Operator / Bracket | <img src="assets/palette/operator.png" alt=":= { } standard" width="156" height="34"> | <img src="assets/palette/operator-glow.png" alt=":= { } glow" width="156" height="34"> | `#55A2FF` | `600` · Shimmer |
+| Property / Field | <img src="assets/palette/property.png" alt=".nexus" width="156" height="34"> | <img src="assets/palette/property.png" alt=".nexus" width="156" height="34"> | `#AEE6FC` | `400` · Crisp |
+| Foreground / Var | <img src="assets/palette/foreground.png" alt="deckard" width="156" height="34"> | <img src="assets/palette/foreground.png" alt="deckard" width="156" height="34"> | `#E8EEF5` | `400` · Crisp |
+| Comment | <img src="assets/palette/comment.png" alt="// replicant" width="156" height="34"> | <img src="assets/palette/comment.png" alt="// replicant" width="156" height="34"> | `#606870` | `400i` · Crisp |
+| Link Text | <img src="assets/palette/link-text.png" alt="[docs]" width="156" height="34"> | <img src="assets/palette/link-text.png" alt="[docs]" width="156" height="34"> | `#FF6090` | `400` · Crisp |
+| Link URI | <img src="assets/palette/link-uri.png" alt="zed.dev" width="156" height="34"> | <img src="assets/palette/link-uri.png" alt="zed.dev" width="156" height="34"> | `#20C8B0` | `400` · Crisp |
+
+## Preview
+
 ![Blade Runner (Glow) Preview](assets/preview.png)
 
 ### Git Diff
