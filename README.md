@@ -37,7 +37,7 @@ A neon-noir dark theme for [Zed](https://zed.dev), with a standard variant and a
 
 ### `Blade Runner`
 
-Install **Blade Runner** from Zed Extensions (`zed: extensions`) and select **`Blade Runner`**. Works on macOS, Linux, and Windows with any font.
+<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) → `zed: extensions` → search **Blade Runner** → **Install**. Works on macOS, Linux, and Windows with any font.
 
 ### `Blade Runner (Glow)` (macOS)
 
