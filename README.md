@@ -41,8 +41,11 @@ A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typog
 
 ## How do I enable the glow seen in the screenshot? (macOS)
 
-4. Download [**Meslo Glow**](https://github.com/alibi85/blade-runner-zed/releases/latest/download/MesloGlow.zip), install all 12 `.ttf` fonts (via Font Book or `~/Library/Fonts/`), and restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
-5. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
+The glow is built directly into the **Meslo Glow** font—no plugins, patches, or shaders required.
+
+4. Download [**Meslo Glow**](https://github.com/alibi85/blade-runner-zed/releases/latest/download/MesloGlow.zip) and install all 12 `.ttf` files (via Font Book or `~/Library/Fonts/`)
+5. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
+6. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
 
 ## License
 
