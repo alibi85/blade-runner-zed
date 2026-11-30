@@ -54,8 +54,8 @@ The glow is built directly into the **Meslo Glow** font—no plugins, patches, o
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=Theme&message=MIT&colorA=1B2335&colorB=72E7CC" alt="Theme License: MIT" /></a>
-  <a href="LICENSE-MESLO"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=Meslo%20Glow&message=Apache-2.0&colorA=1B2335&colorB=FF83A8" alt="Meslo Glow License: Apache-2.0" /></a>
+  <a href="LICENSE"><img src="assets/badge-mit.png" alt="Theme License: MIT" width="126" height="34" /></a>&nbsp;
+  <a href="LICENSE-MESLO"><img src="assets/badge-apache.png" alt="Meslo Glow License: Apache-2.0" width="213" height="34" /></a>
 </p>
 
 <p align="center">
