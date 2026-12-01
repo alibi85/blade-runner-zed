@@ -1,29 +1,10 @@
 # Blade Runner for Zed
 
-A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typography on macOS.
-
-## Syntax Palette
-
-| Scope | No Glow | Glow | HEX |
-| --- | :---: | :---: | --- |
-| Background | <img src="assets/palette/background.png" alt="Background #141A28" width="124" height="36"> | <img src="assets/palette/background.png" alt="Background #141A28" width="124" height="36"> | `#141A28` |
-| Function / Method | <img src="assets/palette/function.png" alt="render() standard" width="124" height="36"> | <img src="assets/palette/function-glow.png" alt="render() glow" width="124" height="36"> | `#72E7CC` |
-| Keyword | <img src="assets/palette/keyword.png" alt="return standard" width="124" height="36"> | <img src="assets/palette/keyword-glow.png" alt="return glow" width="124" height="36"> | `#FF83A8` |
-| Built-in Type | <img src="assets/palette/builtin.png" alt="string standard" width="124" height="36"> | <img src="assets/palette/builtin-glow.png" alt="string glow" width="124" height="36"> | `#FF876D` |
-| Number | <img src="assets/palette/number.png" alt="2019 standard" width="124" height="36"> | <img src="assets/palette/number-glow.png" alt="2019 glow" width="124" height="36"> | `#FF5266` |
-| Type / Interface | <img src="assets/palette/type.png" alt="Replicant standard" width="124" height="36"> | <img src="assets/palette/type-glow.png" alt="Replicant glow" width="124" height="36"> | `#FFD088` |
-| String | <img src="assets/palette/string.png" alt="SELECT id standard" width="124" height="36"> | <img src="assets/palette/string-glow.png" alt="SELECT id glow" width="124" height="36"> | `#FCEEA8` |
-| Attribute / Escape | <img src="assets/palette/attribute.png" alt="@inline standard" width="124" height="36"> | <img src="assets/palette/attribute-glow.png" alt="@inline glow" width="124" height="36"> | `#FEF998` |
-| Operator / Bracket | <img src="assets/palette/operator.png" alt=":= { } standard" width="124" height="36"> | <img src="assets/palette/operator-glow.png" alt=":= { } glow" width="124" height="36"> | `#55A2FF` |
-| Property / Field | <img src="assets/palette/property.png" alt=".nexus" width="124" height="36"> | <img src="assets/palette/property.png" alt=".nexus" width="124" height="36"> | `#AEE6FC` |
-| Foreground / Var | <img src="assets/palette/foreground.png" alt="deckard" width="124" height="36"> | <img src="assets/palette/foreground.png" alt="deckard" width="124" height="36"> | `#E8EEF5` |
-| Comment | <img src="assets/palette/comment.png" alt="// replicant" width="124" height="36"> | <img src="assets/palette/comment.png" alt="// replicant" width="124" height="36"> | `#606870` |
-| Link Text | <img src="assets/palette/link-text.png" alt="[docs]" width="124" height="36"> | <img src="assets/palette/link-text.png" alt="[docs]" width="124" height="36"> | `#FF6090` |
-| Link URI | <img src="assets/palette/link-uri.png" alt="zed.dev" width="124" height="36"> | <img src="assets/palette/link-uri.png" alt="zed.dev" width="124" height="36"> | `#20C8B0` |
-
-## Preview
+A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typography on macOS — companion to [Blade Runner for Neovim, MacVim & Ghostty](https://github.com/alibi85/blade-runner.nvim).
 
 ![Blade Runner](assets/preview.png)
+
+## Previews
 
 ### Git Diff
 
@@ -39,13 +20,32 @@ A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typog
 2. Open Extensions (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>)
 3. Search for **Blade Runner** and click **Install**
 
-## How do I enable the glow seen in the screenshot? (macOS)
+## Optional Neon Glow (macOS)
 
-The glow is built directly into the **Meslo Glow** font—no plugins, patches, or shaders required.
+The glow is built directly into the **Meslo Glow** font — no plugins, patches, or shaders required. Without it, Zed renders the crisp standard palette on macOS, Linux, and Windows.
 
 1. Download [**Meslo Glow**](https://github.com/alibi85/meslo-glow/releases/latest/download/MesloGlow.zip) and install all twelve `.ttf` files (via Font Book or `~/Library/Fonts/`)
 2. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
 3. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
+
+## Syntax Palette
+
+| Scope | No Glow | Glow | HEX |
+| --- | :---: | :---: | --- |
+| Background | <img src="assets/palette/background.svg" alt="Background #141A28" width="124" height="36"> | <img src="assets/palette/background.svg" alt="Background #141A28" width="124" height="36"> | `#141A28` |
+| Function / Method | <img src="assets/palette/function.svg" alt="render() standard" width="124" height="36"> | <img src="assets/palette/function-glow.svg" alt="render() glow" width="124" height="36"> | `#72E7CC` |
+| Keyword | <img src="assets/palette/keyword.svg" alt="return standard" width="124" height="36"> | <img src="assets/palette/keyword-glow.svg" alt="return glow" width="124" height="36"> | `#FF83A8` |
+| Built-in Type | <img src="assets/palette/builtin.svg" alt="string standard" width="124" height="36"> | <img src="assets/palette/builtin-glow.svg" alt="string glow" width="124" height="36"> | `#FF876D` |
+| Number | <img src="assets/palette/number.svg" alt="2019 standard" width="124" height="36"> | <img src="assets/palette/number-glow.svg" alt="2019 glow" width="124" height="36"> | `#FF5266` |
+| Type / Interface | <img src="assets/palette/type.svg" alt="Replicant standard" width="124" height="36"> | <img src="assets/palette/type-glow.svg" alt="Replicant glow" width="124" height="36"> | `#FFD088` |
+| String | <img src="assets/palette/string.svg" alt="SELECT id standard" width="124" height="36"> | <img src="assets/palette/string-glow.svg" alt="SELECT id glow" width="124" height="36"> | `#FCEEA8` |
+| Attribute / Escape | <img src="assets/palette/attribute.svg" alt="@inline standard" width="124" height="36"> | <img src="assets/palette/attribute-glow.svg" alt="@inline glow" width="124" height="36"> | `#FEF998` |
+| Operator / Bracket | <img src="assets/palette/operator.svg" alt=":= { } standard" width="124" height="36"> | <img src="assets/palette/operator-glow.svg" alt=":= { } glow" width="124" height="36"> | `#55A2FF` |
+| Property / Field | <img src="assets/palette/property.svg" alt=".nexus" width="124" height="36"> | <img src="assets/palette/property.svg" alt=".nexus" width="124" height="36"> | `#AEE6FC` |
+| Foreground / Var | <img src="assets/palette/foreground.svg" alt="deckard" width="124" height="36"> | <img src="assets/palette/foreground.svg" alt="deckard" width="124" height="36"> | `#E8EEF5` |
+| Comment | <img src="assets/palette/comment.svg" alt="// replicant" width="124" height="36"> | <img src="assets/palette/comment.svg" alt="// replicant" width="124" height="36"> | `#606870` |
+| Link Text | <img src="assets/palette/link-text.svg" alt="[docs]" width="124" height="36"> | <img src="assets/palette/link-text.svg" alt="[docs]" width="124" height="36"> | `#FF6090` |
+| Link URI | <img src="assets/palette/link-uri.svg" alt="zed.dev" width="124" height="36"> | <img src="assets/palette/link-uri.svg" alt="zed.dev" width="124" height="36"> | `#20C8B0` |
 
 &nbsp;
 
@@ -55,5 +55,5 @@ The glow is built directly into the **Meslo Glow** font—no plugins, patches, o
 </p>
 
 <p align="center">
-  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a></sub>
+  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a> · Companion to <a href="https://github.com/alibi85/blade-runner.nvim">Blade Runner for Neovim, MacVim &amp; Ghostty</a></sub>
 </p>
