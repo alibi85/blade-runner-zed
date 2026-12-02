@@ -55,5 +55,5 @@ The glow is built directly into the **Meslo Glow** font — no plugins, patches,
 </p>
 
 <p align="center">
-  <sub>Blade Runner is based on the great <a href="https://github.com/AhmedAbdulrahman/aylin-vscode-theme/tree/da194569ecd5c8cb5414a0365a55a16710d4d925">Aylin</a> theme.<br>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a> · Companion to <a href="https://github.com/alibi85/blade-runner.nvim">Blade Runner for Neovim, MacVim &amp; Ghostty</a></sub>
+  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a> · Companion to <a href="https://github.com/alibi85/blade-runner.nvim">Blade Runner for Neovim, MacVim &amp; Ghostty</a><br>Blade Runner is based on the great <a href="https://github.com/AhmedAbdulrahman/aylin-vscode-theme">Aylin</a> theme.</sub>
 </p>
