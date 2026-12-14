@@ -52,7 +52,7 @@
         "tab_bar.background": "#101520",
         "tab.inactive_background": "#101520",
         "tab.active_background": "#141A28",
-        "search.match_background": "#7C4DFF4D",
+        "search.match_background": "#8090A04A",
         "panel.background": "#101520",
         "panel.focused_border": "#20C8B055",
         "pane.focused_border": "#20C8B055",
@@ -70,7 +70,7 @@
         "editor.active_line.background": "#1B2335",
         "editor.highlighted_line.background": "#232E45",
         "editor.line_number": "#404850",
-        "editor.active_line_number": "#F0B040",
+        "editor.active_line_number": "#FCEEA8",
         "editor.invisible": "#303840",
         "editor.wrap_guide": "#283242",
         "editor.active_wrap_guide": "#404850",
@@ -149,7 +149,7 @@
         "warning.border": "#EB461488",
         "players": [
           {
-            "cursor": "#FF2870",
+            "cursor": "#E8EEF5",
             "background": "#1858A866",
             "selection": "#1858A866"
           },
@@ -651,7 +651,6 @@
         "element.selection_background": "#1858A855",
         "drop_target.border": "#20C8B0AA",
         "debugger.accent": "#FF2870",
-        "search.active_match_background": "#FF209088",
         "panel.indent_guide": "#242C38",
         "panel.indent_guide_hover": "#38465A",
         "panel.indent_guide_active": "#20C8B066",
