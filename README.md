@@ -24,7 +24,7 @@ A neon-noir dark theme for [Zed](https://zed.dev), with optional neon glow typog
 
 The glow is built directly into the **Meslo Glow** font — no plugins, patches, or shaders required. Without it, Zed renders the crisp standard palette on macOS, Linux, and Windows.
 
-1. Download [**Meslo Glow**](https://github.com/alibi85/meslo-glow/releases/latest/download/MesloGlow.zip) and install all twelve `.ttf` files (via Font Book or `~/Library/Fonts/`)
+1. Download [**Meslo Glow**](https://github.com/alibi85/meslo-glow/releases/latest/download/MesloGlow.zip) and install all 17 `.ttf` files (via Font Book or `~/Library/Fonts/`)
 2. Restart Zed (<kbd>Cmd</kbd>+<kbd>Q</kbd>)
 3. Open Settings (<kbd>Cmd</kbd>+<kbd>,</kbd>) → **Appearance → Buffer Font** → select **Meslo Glow**
 
@@ -55,5 +55,5 @@ The glow is built directly into the **Meslo Glow** font — no plugins, patches,
 </p>
 
 <p align="center">
-  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a> · Companion to <a href="https://github.com/alibi85/blade-runner.nvim">Blade Runner for Neovim, MacVim &amp; Ghostty</a><br>Blade Runner is based on the great <a href="https://github.com/AhmedAbdulrahman/aylin-vscode-theme">Aylin</a> theme.</sub>
+  <sub>Meslo Glow is derived from <a href="https://github.com/andreberg/Meslo-Font">Meslo LG</a> · Also available for <a href="https://github.com/alibi85/blade-runner.nvim">Neovim &amp; Ghostty</a> · <a href="https://github.com/alibi85/blade-runner-vscode">VS Code</a> · <a href="https://github.com/alibi85/blade-runner-jetbrains">JetBrains</a> · <a href="https://github.com/alibi85/blade-runner-obsidian">Obsidian</a><br>Blade Runner is based on the great <a href="https://github.com/AhmedAbdulrahman/aylin-vscode-theme">Aylin</a> theme.</sub>
 </p>
