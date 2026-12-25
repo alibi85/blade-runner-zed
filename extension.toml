@@ -1,6 +1,6 @@
 id = "blade-runner-theme"
 name = "Blade Runner"
-version = "0.1.0"
+version = "0.1.1"
 schema_version = 1
 authors = ["Jonah Purinton <49964024+alibi85@users.noreply.github.com>"]
 description = "Neon-noir dark theme for Zed, with optional macOS neon glow typography."
